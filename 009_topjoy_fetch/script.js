@@ -1,6 +1,6 @@
 const messageBox = document.querySelector('#messageBox')
 const messageButton = document.querySelector('#messageButton')
-const messages = []
+let messages = []
 //console.log(messageBox, messageButton)
 //console.log(messages)
 
@@ -12,7 +12,9 @@ async function fetchUzik() {
         const uzik = await fetch('./uzik.csv')
         //console.log(uzik)
         const uzikText = await uzik.text()
-        console.log((uzikText))
+         
+        messages = uzikText.split('\n').map((sor) => {sor.trim()} )
+        console.log(messages)
         
     } catch (error) {
         console.log(error)
